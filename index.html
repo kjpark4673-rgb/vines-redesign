@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINES - Visualizing the Inspiration</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">VINES.</div>
+    <div class="nav-links">
+      <a href="#works">Works</a>
+      <a href="#about">About Us</a>
+      <a href="#process">Process</a>
+      <a href="#" onclick="window.location.reload(); return false;" class="preview-link" style="color: var(--accent-color);">Preview ⚡</a>
+      <a href="#contact" class="btn-primary-outline">프로젝트 문의하기</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Block: 패턴 브레이크) -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow" id="eyebrow-text">뻔한 영상 말고,</p>
+      <!-- 타이핑 또는 롤링 택스트 효과로 Banner Blindness 방지 -->
+      <h1 class="main-title">
+        당신의 브랜드는 <br/>
+        <span class="highlight" id="dynamic-text">매출을 올리는 마법</span><br/>
+        그 이상이 필요합니다
+      </h1>
+      <p class="subtitle">공기업부터 글로벌 브랜드까지. 예쁜 영상 넘어, '성과'를 만드는 시각적 번역을 시작하세요.</p>
+      
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">무료 견적 받아보기</a>
+        <a href="#works" class="btn-text">포트폴리오 영상 보기 <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <!-- 배경 인터랙티브 그래픽 효과 -->
+    <div class="hero-bg-effect"></div>
+  </header>
+
+  <!-- Portfolio Section (Interpret: 맥락적 가치, Hick's Law, 개인화) -->
+  <section id="works" class="portfolio-section">
+    <div class="section-header">
+      <h2>당신과 비슷한 고민을 했던 브랜드들의<br/> <span class="highlight">놀라운 변화</span></h2>
+      <p>단순한 영상이 아닌, 확실한 Benefit을 확인하세요.</p>
+    </div>
+
+    <!-- 개인화 큐레이션 영역 (업종 선택) -->
+    <div class="personalize-filter">
+      <span>우리 브랜드의 산업/목적은 : </span>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">추천 전체</button>
+        <button class="chip" data-filter="fnb">F&B / 소비재</button>
+        <button class="chip" data-filter="edu">교육 / 공공기관</button>
+        <button class="chip" data-filter="tech">IT / 스타트업</button>
+      </div>
+    </div>
+
+    <!-- 포트폴리오 그리드 (최대 6개 노출 - Hick's Law) -->
+    <div class="portfolio-grid" id="portfolio-container">
+      <!-- Cards rendered via JS -->
+    </div>
+
+    <div class="explore-more">
+      <p>더 많은 성공 사례가 궁금하신가요?</p>
+      <a href="#contact" class="btn-secondary">맞춤 레퍼런스 요청하기</a>
+    </div>
+  </section>
+
+  <!-- Contact/Inquiry Section (BMAP: Split Steps, Valid Defaults, Social Proof) -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-header">
+        <h2>프로젝트 문의하기</h2>
+        <div class="social-proof">
+          <span class="pulsing-dot"></span>
+          <p>지금 이 순간에도 <strong id="dynamic-user-count">3</strong>명의 담당자가 상담을 신청 중입니다.</p>
+        </div>
+      </div>
+
+      <!-- Multi-step Form -->
+      <div class="form-wrapper">
+        <!-- Progress Indicator -->
+        <div class="step-indicator">
+          <div class="step active" data-step="1">1. 관심 분야</div>
+          <div class="step" data-step="2">2. 예산/일정</div>
+          <div class="step" data-step="3">3. 연락처</div>
+        </div>
+
+        <form id="inquiry-form">
+          <!-- Step 1: 관심 분야 (Valid Defaults: 브랜드 광고) -->
+          <div class="form-step active" id="step-1">
+            <h3>어떤 영상이 필요하신가요?</h3>
+            <div class="radio-group row-radio">
+              <!-- Valid Defaults: Checked -->
+              <input type="radio" id="type_brand" name="video_type" value="brand" checked>
+              <label for="type_brand" class="radio-btn">브랜드 광고 (CF)</label>
+
+              <input type="radio" id="type_promo" name="video_type" value="promo">
+              <label for="type_promo" class="radio-btn">기업/기관 홍보</label>
+
+              <input type="radio" id="type_product" name="video_type" value="product">
+              <label for="type_product" class="radio-btn">제품 튜토리얼</label>
+
+              <input type="radio" id="type_other" name="video_type" value="other">
+              <label for="type_other" class="radio-btn">기타</label>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-primary next-btn">다음 단계로 →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: 예산/일정 -->
+          <div class="form-step" id="step-2">
+            <h3>예상하시는 예산 규모는 어떻게 되나요?</h3>
+            <div class="radio-group">
+              <input type="radio" id="budget_1" name="budget" value="1000">
+              <label for="budget_1" class="radio-btn">1,000만 원 이하</label>
+
+              <!-- Valid Defaults: Checked -->
+              <input type="radio" id="budget_2" name="budget" value="3000" checked>
+              <label for="budget_2" class="radio-btn">1,000만 원 ~ 3,000만 원</label>
+
+              <input type="radio" id="budget_3" name="budget" value="5000">
+              <label for="budget_3" class="radio-btn">3,000만 원 ~ 5,000만 원</label>
+
+              <input type="radio" id="budget_4" name="budget" value="over_5000">
+              <label for="budget_4" class="radio-btn">5,000만 원 이상</label>
+            </div>
+            <div class="step-actions row-actions">
+              <button type="button" class="btn-text prev-btn">← 이전</button>
+              <button type="button" class="btn-primary next-btn">마지막 단계로 →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: 연락처 -->
+          <div class="form-step" id="step-3">
+            <h3>담당자님의 연락처를 남겨주세요.</h3>
+            <div class="input-group">
+              <input type="text" id="user_name" class="modern-input" placeholder="이름 / 직급" required>
+            </div>
+            <div class="input-group">
+              <input type="text" id="company_name" class="modern-input" placeholder="회사명" required>
+            </div>
+            <div class="input-group">
+              <input type="email" id="user_email" class="modern-input" placeholder="이메일 주소" required>
+            </div>
+            <div class="step-actions row-actions">
+              <button type="button" class="btn-text prev-btn">← 이전</button>
+              <button type="submit" class="btn-primary submit-btn">무료 견적 요청하기</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Peak-End: Reassurance Message (Hidden by default) -->
+        <div id="success-screen" class="success-screen hidden">
+          <div class="reassurance-profile">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" alt="담당 PD 프로필" class="pd-avatar">
+            <div class="reassurance-text">
+              <h4>문의가 성공적으로 접수되었습니다! 🎉</h4>
+              <p>안녕하세요! VINES 대표 디렉터 <strong>김지윤 PD</strong>입니다.<br/>
+              남겨주신 내용을 꼼꼼히 검토한 후, 가장 적합한 레퍼런스와 함께 연락드리겠습니다.<br/>
+              조금만 기다려 주세요!</p>
+            </div>
+          </div>
+          <button type="button" class="btn-primary-outline mt-4" id="reset-form-btn">초기화</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peak-End: Floating CTA (스크롤 시 등장) -->
+  <div class="floating-cta hidden" id="floating-cta">
+    <div class="cta-content">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" class="mini-avatar" alt="담당자">
+      <span>프로젝트, 시작해 볼까요?</span>
+    </div>
+    <a href="#contact" class="btn-primary flash-anim">무료 견적 받기</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
